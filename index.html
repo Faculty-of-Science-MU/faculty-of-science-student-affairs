@@ -966,19 +966,24 @@
 
   <div class="idea-layout">
     <div class="card" id="corr-form-card">
-      <div class="term-cloud">
-        <span>منتصف فصل</span>
-        <strong id="termCloudText">يناير 2027</strong>
-      </div>
-
       <h2>بيانات نموذج التصحيح</h2>
-      <p class="muted">نفس بنود النموذج الورقي بالظبط — املي البيانات وابعتيها لوحدة التصحيح الإلكتروني</p>
+      <p class="muted">نفس بنود النموذج الورقي بالظبط — املأ البيانات وابعتها لوحدة التصحيح الإلكتروني</p>
 
       <div class="fixed-info">
         <span><b>العام الجامعي:</b> <span id="corrAcadYearText"></span></span>
       </div>
 
       <form id="corrForm" novalidate>
+        <div class="field">
+          <label>نوع الاختبار <span class="req">*</span></label>
+          <div class="radio-list" id="corrExamTypeList">
+            <label class="radio-item"><input type="radio" name="corrExamType" value="منتصف الفصل"><span>منتصف الفصل</span></label>
+            <label class="radio-item"><input type="radio" name="corrExamType" value="عملي"><span>عملي</span></label>
+            <label class="radio-item"><input type="radio" name="corrExamType" value="نهائي الفصل"><span>نهائي الفصل</span></label>
+          </div>
+          <div class="error-msg" id="corr-err-examtype">من فضلك اختر نوع الاختبار</div>
+        </div>
+
         <div class="two-col">
           <div class="field">
             <label for="corrInstructor">أستاذ المقرر <span class="req">*</span></label>
@@ -1047,19 +1052,25 @@
         </div>
 
         <h3 class="sub-h3">نوع ورقم السؤال</h3>
-        <p class="muted" style="margin-bottom:16px;">فعّلي كل نوع أسئلة موجود في الامتحان واملي بياناته — لازم نوع واحد على الأقل</p>
-        <div class="error-msg" id="corr-err-qtypes">من فضلك فعّلي نوع سؤال واحد على الأقل واملي بياناته</div>
+        <p class="muted" style="margin-bottom:16px;">فعّل كل نوع أسئلة موجود في الامتحان واملأ بياناته — لازم نوع واحد على الأقل</p>
+        <div class="error-msg" id="corr-err-qtypes">من فضلك فعّل نوع سؤال واحد على الأقل واملأ بياناته</div>
 
         <div class="qtype-grid" id="qtypeGrid"></div>
 
         <h3 class="sub-h3">البرنامج الدراسي</h3>
-        <p class="muted" style="margin-bottom:12px;">اختاري كل برنامج يخص طلاب هذا المقرر (اختيار متعدد)</p>
-        <div class="error-msg" id="corr-err-study">من فضلك اختاري برنامج دراسي واحد على الأقل</div>
+        <p class="muted" style="margin-bottom:12px;">اختر كل برنامج يخص طلاب هذا المقرر (اختيار متعدد)</p>
+        <div class="error-msg" id="corr-err-study">من فضلك اختر برنامج دراسي واحد على الأقل</div>
         <div class="check-grid" id="corrStudyPrograms"></div>
 
         <h3 class="sub-h3" style="margin-top:22px;">البرامج النوعية</h3>
-        <p class="muted" style="margin-bottom:12px;">اختياري — حددي البرنامج النوعي لو المقرر خاص ببرنامج معين</p>
+        <p class="muted" style="margin-bottom:12px;">اختياري — حدد البرنامج النوعي لو المقرر خاص ببرنامج معين</p>
         <div class="check-grid" id="corrSpecialPrograms"></div>
+
+        <h3 class="sub-h3" style="margin-top:22px;">ملاحظات ومقترحات</h3>
+        <div class="field">
+          <label for="corrSuggestions">هل لديك أي مقترحات على نموذج التصحيح الإلكتروني؟ <span class="opt">(اختياري)</span></label>
+          <textarea id="corrSuggestions" placeholder="اكتب أي ملاحظات أو مقترحات تحب تضيفها..." style="min-height:100px;"></textarea>
+        </div>
 
         <div class="form-note">
           <span class="form-note-icon">⚠️</span>
@@ -1079,12 +1090,12 @@
     </div>
 
     <aside class="card info-card">
-      <h3>قبل ما تبعتي النموذج</h3>
+      <h3>قبل ما تبعت النموذج</h3>
       <ul class="info-list">
-        <li><span class="dot"></span>البيانات الأساسية وبيانات النوذج إلزامية، والبرامج النوعية اختيارية.</li>
-        <li><span class="dot"></span>فعّلي بس أنواع الأسئلة الموجودة فعليًا في الامتحان.</li>
+        <li><span class="dot"></span>البيانات الأساسية وبيانات النموذج إلزامية، والبرامج النوعية والمقترحات اختيارية.</li>
+        <li><span class="dot"></span>فعّل بس أنواع الأسئلة الموجودة فعليًا في الامتحان.</li>
         <li><span class="dot"></span>برجاء إرسال النموذج عند تسليم الكنترول الفرعي بعد انتهاء الامتحان.</li>
-        <li><span class="dot"></span>هيتم تجهيز ملخص جاهز تبعتيه لوحدة التصحيح الإلكتروني بضغطة واحدة.</li>
+        <li><span class="dot"></span>هيتم تجهيز ملخص جاهز تبعته لوحدة التصحيح الإلكتروني بضغطة واحدة.</li>
       </ul>
       <span class="year-chip" id="corrYearChip"></span>
     </aside>
@@ -1102,7 +1113,7 @@
 
       <div class="saved-note" id="corrSavedNote" style="display:none;"></div>
 
-      <p class="hint" style="margin-top:0;">الصفحة مش متصلة بسيرفر — الطريقة المضمونة إنك تنسخي البيانات أو تنزّليها وتبعتيها بنفسك</p>
+      <p class="hint" style="margin-top:0;">الصفحة مش متصلة بسيرفر — الطريقة المضمونة إنك تنسخ البيانات أو تنزّلها وتبعتها بنفسك</p>
       <div class="action-row">
         <button type="button" class="btn btn-primary" id="corrCopyBtn">📋 نسخ بيانات النموذج</button>
         <button type="button" class="btn btn-primary" id="corrDownloadTxtBtn">⬇️ تنزيل النموذج كملف</button>
@@ -1766,14 +1777,16 @@
   function metaPairsOf(x){
     if (x.type === 'correction'){
       return [
+        ['اسم الدكتور', x.name],
         ['الموبايل', x.phone],
-        ['المقرر', x.dept + (x.corrCourseCode ? ' (' + x.corrCourseCode + ')' : '')],
+        ['اسم المقرر', x.dept],
+        ['كود المقرر', x.corrCourseCode],
         ['تاريخ الامتحان', x.corrExamDate],
+        ['نوع الاختبار', x.corrExamType],
         ['المستوى', x.year],
         ['اللائحة', x.program],
         ['درجة الامتحان', x.corrTotalMark],
         ['عدد النماذج', x.corrModelsCount],
-        ['الفصل الدراسي', x.corrTerm],
         ['العام الجامعي', x.academicYear]
       ];
     }
@@ -2077,12 +2090,15 @@
 
   function renderQuality(){
     var host = document.getElementById('view-quality');
+    host.innerHTML = '';
     // تقرير الجودة خاص بمشاركة الطلاب بس — نماذج التصحيح الإلكتروني (خاصة بأعضاء هيئة التدريس) مستبعدة
     var data = adminData.filter(function(x){ return x.type !== 'correction'; });
+    var correctionData = adminData.filter(function(x){ return x.type === 'correction'; });
 
     if (!data.length){
       host.innerHTML = '<div class="card"><div class="empty-state"><div class="big">📊</div>' +
-        'لسه مفيش بيانات كفاية لبناء تقرير الجودة</div></div>';
+        'لسه مفيش بيانات طلابية كفاية لبناء تقرير الجودة</div></div>';
+      if (correctionData.length) host.appendChild(buildControlStatsCard(correctionData));
       return;
     }
 
@@ -2116,8 +2132,6 @@
     var activeProgs = Object.keys(byProgram).filter(function(p){ return p && p !== 'غير محدد'; }).length;
 
     var grade = score >= 85 ? 'ممتاز' : score >= 70 ? 'جيد جدًا' : score >= 55 ? 'جيد' : 'يحتاج تحسين';
-
-    host.innerHTML = '';
 
     /* ----- رأس التقرير ----- */
     var head = document.createElement('div');
@@ -2223,6 +2237,76 @@
       'منحنى زمني — عدد الطلبات المسجلة يوميًا',
       lineSVG(dayKeys, days)
     ));
+
+    if (correctionData.length) host.appendChild(buildControlStatsCard(correctionData));
+  }
+
+  /* ---------- إحصائيات الكنترول (من نماذج التصحيح الإلكتروني) ---------- */
+
+  var EXAM_TYPE_ORDER = ['منتصف الفصل', 'عملي', 'نهائي الفصل'];
+
+  function buildControlStatsCard(correctionData){
+    var groups = {};
+    function groupOf(t){
+      if (!groups[t]) groups[t] = { exams: 0, mcq: 0, tf: 0, multi: 0, essay: 0 };
+      return groups[t];
+    }
+
+    correctionData.forEach(function(x){
+      var g = groupOf(x.corrExamType || 'غير محدد');
+      g.exams++;
+      (x.corrQuestionTypes || []).forEach(function(q){
+        var n = parseInt(q.qcount, 10);
+        n = isNaN(n) ? 0 : n;
+        if (q.key === 'mcq') g.mcq += n;
+        else if (q.key === 'tf') g.tf += n;
+        else if (q.key === 'multi') g.multi += n;
+        else if (q.key === 'essay') g.essay += 1;
+      });
+    });
+
+    var typesPresent = Object.keys(groups).sort(function(a, b){
+      var ia = EXAM_TYPE_ORDER.indexOf(a); if (ia === -1) ia = 99;
+      var ib = EXAM_TYPE_ORDER.indexOf(b); if (ib === -1) ib = 99;
+      return ia - ib;
+    });
+
+    var totalQuestions = 0;
+    typesPresent.forEach(function(t){
+      var g = groups[t];
+      totalQuestions += g.mcq + g.tf + g.multi + g.essay;
+    });
+
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.style.marginBottom = '20px';
+
+    var groupsHtml = typesPresent.map(function(t){
+      var g = groups[t];
+      return '<div style="margin-top:16px;">' +
+        '<div style="font-weight:800;font-size:15px;color:var(--primary);margin-bottom:10px;">' +
+        escapeHtml(t) + ' — <span style="font-weight:700;color:var(--ink-soft);font-size:13px;">' +
+        g.exams + (g.exams === 1 ? ' امتحان' : ' امتحانات') + '</span></div>' +
+        '<div class="kpi-grid">' +
+          kpi('سؤال صح وخطأ (اخباري)', g.tf) +
+          kpi('اختيار من متعدد', g.mcq) +
+          kpi('اختيار من متعدد الخيارات', g.multi) +
+          kpi('أسئلة مقالية', g.essay) +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    card.innerHTML =
+      '<h3 style="margin:0 0 4px;font-size:17px;">📋 إحصائيات الكنترول</h3>' +
+      '<p class="cap" style="margin:0 0 4px;font-size:12.5px;color:var(--ink-soft);">' +
+      'تجميع لعدد الامتحانات وأنواع وأعداد الأسئلة من نماذج التصحيح الإلكتروني المُرسلة، مقسّمة حسب نوع الاختبار</p>' +
+      '<div class="kpi-grid" style="margin-top:14px;">' +
+        kpi('إجمالي نماذج التصحيح', correctionData.length) +
+        kpi('إجمالي عدد الأسئلة', totalQuestions) +
+      '</div>' +
+      groupsHtml;
+
+    return card;
   }
 
   function kpi(k, v){
@@ -2529,12 +2613,22 @@
      التصحيح الإلكتروني — نموذج مواصفات إجابة التصحيح الإلكتروني
      ====================================================================== */
 
-  // البرامج الدراسية — 19 برنامج بنفس ترتيب وأسماء النموذج الورقي (4 صفوف)
+  // البرامج الدراسية — الأقسام العامة (رياضيات/فيزياء/كيمياء/جيولوجيا/حيوان/...) بقت نسختين:
+  // بالألف واللام + 2019، وبدون الألف واللام + 2008. البرامج المشتركة (فيها "و") زي ما هي.
   var STUDY_PROGRAMS = [
-    "الرياضيات","كيمياء وفيزياء","الكيمياء الحيوية","كيمياء ونبات","كيمياء وجيولوجيا",
-    "الاحصاء وعلوم الحاسب","جيوفيزياء","كيمياء وحيوان","ميكروبيولوجى","كيمياء وتكنولوجيا حيوية",
-    "الفيزياء","جيولوجيا","حيوان","كيمياء","كيمياء وميكروبيولوجى",
-    "الفيزياء الحيوية","علوم البيئة","كيمياء وجيوفيزياء","كيمياء وكيمياء حيوية"
+    "الرياضيات 2019","رياضيات 2008",
+    "الفيزياء 2019","فيزياء 2008",
+    "الكيمياء 2019","كيمياء 2008",
+    "الجيولوجيا 2019","جيولوجيا 2008",
+    "الحيوان 2019","حيوان 2008",
+    "الجيوفيزياء 2019","جيوفيزياء 2008",
+    "الميكروبيولوجى 2019","ميكروبيولوجى 2008",
+    "الفيزياء الحيوية 2019","فيزياء حيوية 2008",
+    "الكيمياء الحيوية 2019","كيمياء حيوية 2008",
+    "علوم البيئة 2019","علوم بيئة 2008",
+    "كيمياء وفيزياء","كيمياء ونبات","كيمياء وجيولوجيا","الاحصاء وعلوم الحاسب",
+    "كيمياء وحيوان","كيمياء وتكنولوجيا حيوية","كيمياء وميكروبيولوجى","كيمياء وجيوفيزياء","كيمياء وكيمياء حيوية",
+    "رياضيات والذكاء الاصطناعي"
   ];
 
   // البرامج النوعية — 7 برامج بنفس أسماء النموذج الورقي
@@ -2635,7 +2729,8 @@
       e.preventDefault();
 
       var acadYear = academicYear().replace('/', ' / ');
-      var term = 'منتصف فصل يناير 2027';
+      var examTypeEl = document.querySelector('input[name="corrExamType"]:checked');
+      var examType = examTypeEl ? examTypeEl.value : '';
       var instructor = document.getElementById('corrInstructor').value.trim();
       var mobile = document.getElementById('corrMobile').value.trim();
       var courseName = document.getElementById('corrCourseName').value.trim();
@@ -2649,8 +2744,10 @@
       var qTypes = collectQuestionTypes();
       var studyPrograms = collectChecked('studyProg', STUDY_PROGRAMS);
       var specialPrograms = collectChecked('specialProg', SPECIAL_PROGRAMS);
+      var suggestions = document.getElementById('corrSuggestions').value.trim();
 
       var checks = [
+        ['corr-err-examtype', !examType],
         ['corr-err-instructor', !instructor],
         ['corr-err-mobile', !mobile],
         ['corr-err-coursename', !courseName],
@@ -2690,7 +2787,7 @@
 
       var rows = [
         ['العام الجامعي', acadYear],
-        ['الفصل الدراسي', term],
+        ['نوع الاختبار', examType],
         ['رقم الموبايل', mobile],
         ['اسم المقرر', courseName],
         ['كود المقرر', courseCode],
@@ -2706,7 +2803,8 @@
       var reviewCard = document.getElementById('corrReviewCard');
       reviewCard.innerHTML = rows.map(function(r){
         return '<div class="review-row"><span class="k">' + r[0] + '</span><span class="v">' + escapeHtml(r[1]) + '</span></div>';
-      }).join('') + '<div class="review-idea">' + qTypeLines.map(escapeHtml).join('<br>') + '</div>';
+      }).join('') + '<div class="review-idea">' + qTypeLines.map(escapeHtml).join('<br>') +
+        (suggestions ? '<br><br><b>مقترحات:</b> ' + escapeHtml(suggestions) : '') + '</div>';
 
       document.getElementById('corrReviewName').textContent = instructor;
 
@@ -2715,7 +2813,7 @@
         'وحدة التصحيح الإلكتروني — SCI-ESA-01-FM-04',
         '',
         'العام الجامعي: ' + acadYear,
-        'الفصل الدراسي: ' + term,
+        'نوع الاختبار: ' + examType,
         'أستاذ المقرر: ' + instructor,
         'رقم الموبايل: ' + mobile,
         'اسم المقرر: ' + courseName,
@@ -2731,7 +2829,9 @@
         qTypeLines.join('\n'),
         '',
         'البرنامج الدراسي: ' + studyPrograms.join('، '),
-        'البرنامج النوعي: ' + (specialPrograms.length ? specialPrograms.join('، ') : 'غير محدد')
+        'البرنامج النوعي: ' + (specialPrograms.length ? specialPrograms.join('، ') : 'غير محدد'),
+        '',
+        'مقترحات أستاذ المقرر: ' + (suggestions || 'لا يوجد')
       ];
       var plainSummary = bodyLines.join('\n');
 
@@ -2761,14 +2861,15 @@
         image: null,
         academicYear: acadYear || ay,
         createdAt: new Date().toISOString(),
-        corrTerm: term,
+        corrExamType: examType,
         corrCourseCode: courseCode,
         corrExamDate: examDate,
         corrTotalMark: totalMark,
         corrModelsCount: modelsCount,
         corrQuestionTypes: qTypes,
         corrStudyPrograms: studyPrograms,
-        corrSpecialPrograms: specialPrograms
+        corrSpecialPrograms: specialPrograms,
+        corrSuggestions: suggestions
       }).then(function(){
         savedNote.style.color = 'var(--success)';
         savedNote.textContent = '✅ تم حفظ النموذج ووصل للوحة المشرف';
