@@ -714,9 +714,9 @@
   </nav>
 
   <div class="hero-credit">
-    <span class="person"><span class="role">عميد الكلية</span><b>أ.د/ إيهاب عبد اللطيف</b></span>
-    <span class="sep"></span>
     <span class="person"><span class="role">وكيل الكلية لشؤون الطلاب</span><b>أ.د/ محسن زهران</b></span>
+    <span class="sep"></span>
+    <span class="person"><span class="role">عميد الكلية</span><b>أ.د/ إيهاب عبد اللطيف</b></span>
   </div>
 
   <p class="site-footer">جامعة المنصورة — كلية العلوم · إدارة شؤون الطلاب</p>
@@ -739,6 +739,12 @@
     </div>
     <img class="seal" src="assets/logo-college.png" alt="شعار كلية العلوم">
   </header>
+
+  <div class="hero-credit" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:24px;">
+    <span class="person"><span class="role">وكيل الكلية لشؤون الطلاب</span><b>أ.د/ محسن زهران</b></span>
+    <span class="sep"></span>
+    <span class="person"><span class="role">عميد الكلية</span><b>أ.د/ إيهاب عبد اللطيف</b></span>
+  </div>
 
   <div class="card" id="adminGate" style="max-width:430px;margin:30px auto;">
     <h2>دخول المشرف</h2>
@@ -975,13 +981,13 @@
 
       <form id="corrForm" novalidate>
         <div class="field">
-          <label>نوع الاختبار <span class="req">*</span></label>
+          <label>نوع الاختبار <span class="req">*</span> <span class="opt">(تقدر تختار أكتر من نوع)</span></label>
           <div class="radio-list" id="corrExamTypeList">
-            <label class="radio-item"><input type="radio" name="corrExamType" value="منتصف الفصل"><span>منتصف الفصل</span></label>
-            <label class="radio-item"><input type="radio" name="corrExamType" value="عملي"><span>عملي</span></label>
-            <label class="radio-item"><input type="radio" name="corrExamType" value="نهائي الفصل"><span>نهائي الفصل</span></label>
+            <label class="radio-item"><input type="checkbox" name="corrExamType" value="منتصف الفصل"><span>منتصف الفصل</span></label>
+            <label class="radio-item"><input type="checkbox" name="corrExamType" value="عملي"><span>عملي</span></label>
+            <label class="radio-item"><input type="checkbox" name="corrExamType" value="نهائي الفصل"><span>نهائي الفصل</span></label>
           </div>
-          <div class="error-msg" id="corr-err-examtype">من فضلك اختر نوع الاختبار</div>
+          <div class="error-msg" id="corr-err-examtype">من فضلك اختر نوع اختبار واحد على الأقل</div>
         </div>
 
         <div class="two-col">
@@ -995,6 +1001,12 @@
             <input type="tel" id="corrMobile" placeholder="01xxxxxxxxx" required>
             <div class="error-msg" id="corr-err-mobile">من فضلك اكتب رقم الموبايل</div>
           </div>
+        </div>
+
+        <div class="field">
+          <label for="corrInstructorEmail">بريد أستاذ المقرر الإلكتروني <span class="req">*</span> <span class="opt">(هنرد عليه منه لو احتجنا)</span></label>
+          <input type="email" id="corrInstructorEmail" placeholder="example@mans.edu.eg" required>
+          <div class="error-msg" id="corr-err-instructoremail">من فضلك اكتب بريد إلكتروني صحيح لأستاذ المقرر</div>
         </div>
 
         <div class="two-col">
@@ -1778,6 +1790,7 @@
     if (x.type === 'correction'){
       return [
         ['اسم الدكتور', x.name],
+        ['البريد الإلكتروني', x.email],
         ['الموبايل', x.phone],
         ['اسم المقرر', x.dept],
         ['كود المقرر', x.corrCourseCode],
@@ -1904,12 +1917,123 @@
       });
 
       actions.appendChild(copyB);
+      if (x.type === 'correction'){
+        var printB = document.createElement('button');
+        printB.className = 'mini-btn';
+        printB.textContent = '🖨 طباعة';
+        printB.title = 'طباعة النموذج بنفس شكل الورقي';
+        printB.addEventListener('click', function(){ printCorrectionForm(x); });
+        actions.appendChild(printB);
+      }
       actions.appendChild(replyB);
       actions.appendChild(delB);
       card.appendChild(actions);
 
       list.appendChild(card);
     });
+  }
+
+  function assetUrl(name){
+    return new URL('assets/' + name, document.baseURI).href;
+  }
+
+  function printCorrectionForm(x){
+    var examOptions = ['منتصف الفصل', 'عملي', 'نهائي الفصل'];
+    var regOptions = ['لائحة 2008', 'لائحة 2019'];
+    var levelOptions = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
+    var examTypes = String(x.corrExamType || '').split('، ').filter(Boolean);
+
+    function optsRow(options, selected){
+      return options.map(function(o){
+        var picked = selected.indexOf(o) !== -1;
+        return '<span class="opt' + (picked ? ' picked' : '') + '">' + (picked ? '◉' : '○') + ' ' + escapeHtml(o) + '</span>';
+      }).join(' ');
+    }
+
+    var qtRows = (x.corrQuestionTypes || []).map(function(q){
+      return '<tr><td>' + escapeHtml(q.label || '') + '</td><td>' + escapeHtml(q.qnum || '') + '</td><td>' +
+        escapeHtml(q.qcount || q.lines || '') + '</td><td>' + escapeHtml(q.choices || '—') + '</td><td>' + escapeHtml(q.mark || '') + '</td></tr>';
+    }).join('');
+    if (!qtRows) qtRows = '<tr><td colspan="5">لا يوجد</td></tr>';
+
+    var studyList = (x.corrStudyPrograms || []).join('، ') || 'غير محدد';
+    var specialList = (x.corrSpecialPrograms || []).length ? x.corrSpecialPrograms.join('، ') : 'غير محدد';
+
+    var html = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+      '<title>نموذج تصحيح - ' + escapeHtml(x.corrCourseCode || '') + '</title>' +
+      '<style>' +
+        '@page{size:A4;margin:14mm;} *{box-sizing:border-box;}' +
+        'body{font-family:Tahoma,Arial,sans-serif;color:#111;margin:0;}' +
+        '.sheet{max-width:760px;margin:0 auto;}' +
+        '.ph{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0B3B6F;padding-bottom:10px;margin-bottom:14px;}' +
+        '.ph img{height:64px;}' +
+        '.ph .mid{text-align:center;flex:1;}' +
+        '.ph .mid h1{font-size:18px;margin:0 0 4px;color:#0B3B6F;}' +
+        '.ph .mid .code{font-size:12px;color:#555;}' +
+        'h3{font-size:14px;color:#0B3B6F;border-bottom:1px solid #ccc;padding-bottom:4px;margin:18px 0 8px;}' +
+        'table.info{width:100%;border-collapse:collapse;margin-bottom:6px;}' +
+        'table.info td{border:1px solid #333;padding:6px 8px;font-size:13px;vertical-align:top;}' +
+        'table.info td.k{background:#f0f0f0;font-weight:bold;width:150px;}' +
+        '.opt{display:inline-block;border:1px solid #666;border-radius:14px;padding:2px 10px;font-size:12px;margin:2px;}' +
+        '.opt.picked{border:2.5px solid #0B3B6F;font-weight:bold;background:#eaf1fb;color:#0B3B6F;}' +
+        'table.qt{width:100%;border-collapse:collapse;margin-bottom:6px;}' +
+        'table.qt th,table.qt td{border:1px solid #333;padding:5px 6px;font-size:12.5px;text-align:center;}' +
+        'table.qt th{background:#0B3B6F;color:#fff;}' +
+        '.progs{font-size:12.5px;line-height:1.8;border:1px solid #333;padding:8px 10px;margin-bottom:6px;}' +
+        '.sugg{border:1px solid #333;padding:8px 10px;min-height:50px;font-size:12.5px;margin-bottom:18px;}' +
+        '.sig{display:flex;justify-content:space-between;margin-top:26px;font-size:13px;}' +
+        '.sig .r{text-align:center;}' +
+        '.no-print{text-align:center;margin-top:18px;}' +
+        '.no-print button{font-size:14px;padding:8px 18px;border-radius:8px;border:1px solid #0B3B6F;background:#0B3B6F;color:#fff;cursor:pointer;}' +
+        '@media print{.no-print{display:none;}}' +
+      '</style></head><body><div class="sheet">' +
+        '<div class="ph">' +
+          '<img src="' + assetUrl('logo-university.png') + '" alt="شعار الجامعة">' +
+          '<div class="mid"><h1>نموذج مواصفات إجابة التصحيح الإلكتروني</h1>' +
+            '<div class="code">كلية العلوم — جامعة المنصورة · وحدة التصحيح الإلكتروني · SCI-ESA-01-FM-04</div></div>' +
+          '<img src="' + assetUrl('logo-college.png') + '" alt="شعار الكلية">' +
+        '</div>' +
+
+        '<table class="info">' +
+          '<tr><td class="k">العام الجامعي</td><td>' + escapeHtml(x.academicYear || '') + '</td>' +
+              '<td class="k">نوع الاختبار</td><td>' + optsRow(examOptions, examTypes) + '</td></tr>' +
+          '<tr><td class="k">أستاذ المقرر</td><td>' + escapeHtml(x.name || '') + '</td>' +
+              '<td class="k">رقم الموبايل</td><td>' + escapeHtml(x.phone || '') + '</td></tr>' +
+          '<tr><td class="k">البريد الإلكتروني</td><td colspan="3">' + escapeHtml(x.email || '') + '</td></tr>' +
+          '<tr><td class="k">اسم المقرر</td><td>' + escapeHtml(x.dept || '') + '</td>' +
+              '<td class="k">كود المقرر</td><td>' + escapeHtml(x.corrCourseCode || '') + '</td></tr>' +
+          '<tr><td class="k">تاريخ الامتحان</td><td>' + escapeHtml(x.corrExamDate || '') + '</td>' +
+              '<td class="k">اللائحة</td><td>' + optsRow(regOptions, [x.program]) + '</td></tr>' +
+          '<tr><td class="k">المستوى</td><td colspan="3">' + optsRow(levelOptions, [x.year]) + '</td></tr>' +
+          '<tr><td class="k">درجة الامتحان</td><td>' + escapeHtml(x.corrTotalMark || '') + '</td>' +
+              '<td class="k">عدد النماذج</td><td>' + escapeHtml(x.corrModelsCount || '') + '</td></tr>' +
+        '</table>' +
+
+        '<h3>نوع ورقم السؤال</h3>' +
+        '<table class="qt"><tr><th>نوع السؤال</th><th>رقم السؤال</th><th>عدد الأسئلة/الأسطر</th><th>عدد خانات الإجابة</th><th>الدرجة</th></tr>' +
+          qtRows +
+        '</table>' +
+
+        '<h3>البرنامج الدراسي</h3><div class="progs">' + escapeHtml(studyList) + '</div>' +
+        '<h3>البرنامج النوعي</h3><div class="progs">' + escapeHtml(specialList) + '</div>' +
+
+        '<h3>ملاحظات ومقترحات أستاذ المقرر</h3><div class="sugg">' + escapeHtml(x.corrSuggestions || 'لا يوجد') + '</div>' +
+
+        '<div class="sig">' +
+          '<div class="r"><div>وكيل الكلية لشئون التعليم والطلاب</div><div><b>أ.د. / محسن عوض زهران</b></div></div>' +
+          '<div class="r"><div>توقيع أستاذ المقرر</div><div>..............................</div></div>' +
+        '</div>' +
+
+        '<div class="no-print"><button onclick="window.print()">🖨 طباعة الآن</button></div>' +
+      '</div>' +
+      '<script>window.onload=function(){ setTimeout(function(){ window.print(); }, 350); };<' + '/script>' +
+      '</body></html>';
+
+    var w = window.open('', '_blank');
+    if (!w){ showToast('⚠️ المتصفح منع فتح نافذة الطباعة — اسمحي بالنوافذ المنبثقة'); return; }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
   }
 
   function formatOne(x){
@@ -2253,15 +2377,20 @@
     }
 
     correctionData.forEach(function(x){
-      var g = groupOf(x.corrExamType || 'غير محدد');
-      g.exams++;
-      (x.corrQuestionTypes || []).forEach(function(q){
-        var n = parseInt(q.qcount, 10);
-        n = isNaN(n) ? 0 : n;
-        if (q.key === 'mcq') g.mcq += n;
-        else if (q.key === 'tf') g.tf += n;
-        else if (q.key === 'multi') g.multi += n;
-        else if (q.key === 'essay') g.essay += 1;
+      // نوع الاختبار بقى اختيار متعدد — النموذج ممكن يتسجل تحت أكتر من نوع مع بعض
+      var types = String(x.corrExamType || '').split('، ').filter(Boolean);
+      if (!types.length) types = ['غير محدد'];
+      types.forEach(function(t){
+        var g = groupOf(t);
+        g.exams++;
+        (x.corrQuestionTypes || []).forEach(function(q){
+          var n = parseInt(q.qcount, 10);
+          n = isNaN(n) ? 0 : n;
+          if (q.key === 'mcq') g.mcq += n;
+          else if (q.key === 'tf') g.tf += n;
+          else if (q.key === 'multi') g.multi += n;
+          else if (q.key === 'essay') g.essay += 1;
+        });
       });
     });
 
@@ -2627,15 +2756,14 @@
     "الكيمياء الحيوية 2019","كيمياء حيوية 2008",
     "علوم البيئة 2019","علوم بيئة 2008",
     "كيمياء وفيزياء","كيمياء ونبات","كيمياء وجيولوجيا","الاحصاء وعلوم الحاسب",
-    "كيمياء وحيوان","كيمياء وتكنولوجيا حيوية","كيمياء وميكروبيولوجى","كيمياء وجيوفيزياء","كيمياء وكيمياء حيوية",
-    "رياضيات والذكاء الاصطناعي"
+    "كيمياء وحيوان","كيمياء وتكنولوجيا حيوية","كيمياء وميكروبيولوجى","كيمياء وجيوفيزياء","كيمياء وكيمياء حيوية"
   ];
 
-  // البرامج النوعية — 7 برامج بنفس أسماء النموذج الورقي
+  // البرامج النوعية — 7 برامج بنفس أسماء النموذج الورقي + رياضيات والذكاء الاصطناعي
   var SPECIAL_PROGRAMS = [
     "التكنولوجيا الحيوية وتطبيقاتها","جيولوجيا البترول والتعدين","البتروكيماويات وتطبيقاتها",
     "التحاليل التطبيقية في العلوم البيولوجية","الكيمياء والأدلة الجنائية","الفيزياء الطبية",
-    "الكيمياء الحيوية التطبيقية والبيولوجيا الجزيئية"
+    "الكيمياء الحيوية التطبيقية والبيولوجيا الجزيئية","رياضيات والذكاء الاصطناعي"
   ];
 
   var QUESTION_TYPES = [
@@ -2729,10 +2857,12 @@
       e.preventDefault();
 
       var acadYear = academicYear().replace('/', ' / ');
-      var examTypeEl = document.querySelector('input[name="corrExamType"]:checked');
-      var examType = examTypeEl ? examTypeEl.value : '';
+      var examTypes = Array.from(document.querySelectorAll('input[name="corrExamType"]:checked')).map(function(el){ return el.value; });
+      var examType = examTypes.join('، ');
       var instructor = document.getElementById('corrInstructor').value.trim();
       var mobile = document.getElementById('corrMobile').value.trim();
+      var instructorEmail = document.getElementById('corrInstructorEmail').value.trim();
+      var instructorEmailOk = instructorEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(instructorEmail);
       var courseName = document.getElementById('corrCourseName').value.trim();
       var courseCode = document.getElementById('corrCourseCode').value.trim();
       var examDate = document.getElementById('corrExamDate').value;
@@ -2747,9 +2877,10 @@
       var suggestions = document.getElementById('corrSuggestions').value.trim();
 
       var checks = [
-        ['corr-err-examtype', !examType],
+        ['corr-err-examtype', examTypes.length === 0],
         ['corr-err-instructor', !instructor],
         ['corr-err-mobile', !mobile],
+        ['corr-err-instructoremail', !instructorEmailOk],
         ['corr-err-coursename', !courseName],
         ['corr-err-coursecode', !courseCode],
         ['corr-err-date', !examDate],
@@ -2789,6 +2920,7 @@
         ['العام الجامعي', acadYear],
         ['نوع الاختبار', examType],
         ['رقم الموبايل', mobile],
+        ['بريد أستاذ المقرر', instructorEmail],
         ['اسم المقرر', courseName],
         ['كود المقرر', courseCode],
         ['تاريخ الامتحان', examDate],
@@ -2816,6 +2948,7 @@
         'نوع الاختبار: ' + examType,
         'أستاذ المقرر: ' + instructor,
         'رقم الموبايل: ' + mobile,
+        'بريد أستاذ المقرر: ' + instructorEmail,
         'اسم المقرر: ' + courseName,
         'كود المقرر: ' + courseCode,
         'تاريخ الامتحان: ' + examDate,
@@ -2852,7 +2985,7 @@
         id: 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
         type: 'correction',
         name: instructor,
-        email: '',
+        email: instructorEmail,
         phone: mobile,
         year: level,
         dept: courseName,
